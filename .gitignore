@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Vector store
+chroma_db/
+
+# Logs
+logs/
+
+# IDE
+.idea/
+
+# Environment
+.env
+.claude/
+
+# OS
+Thumbs.db
+.DS_Store
