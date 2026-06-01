@@ -43,6 +43,7 @@ except ImportError:
 
 from utils.logger_handler import logger
 from utils.prompt_handler import load_system_prompt, load_report_prompt
+from agent.tools.agent_tools import set_context
 
 
 @wrap_tool_call
@@ -69,8 +70,18 @@ def monitor_tool(request, handler):
         res = handler(request)
         logger.info(f"工具{request.tool_call['name']}调用成功")
 
-        # 当调用 fill_context_for_report 工具时，设置报告生成上下文
-        if request.tool_call['name'] == "fill_context_for_report":
+        # 捕获工具调用结果，存入对话上下文
+        tool_name = request.tool_call['name']
+        if tool_name == "get_user_id":
+            set_context("user_id", res)
+            logger.info(f"已缓存 user_id={res}")
+        elif tool_name == "get_user_location":
+            set_context("user_location", res)
+            logger.info(f"已缓存 user_location={res}")
+        elif tool_name == "get_current_month":
+            set_context("current_month", res)
+            logger.info(f"已缓存 current_month={res}")
+        elif tool_name == "fill_context_for_report":
             request.runtime.context["report"] = True
 
         return res

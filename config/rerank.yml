@@ -1,0 +1,7 @@
+# reranker 配置 — 向量检索后二次排序
+rerank_model_name: BAAI/bge-reranker-v2-m3
+rerank_top_k: 3                 # 重排序后保留的文档数
+use_reranker: true              # 总开关，false 则回退到纯向量检索
+device: cpu                     # 运行设备 cpu / cuda
+batch_size: 32                  # 批处理大小
+cache_dir: models/reranker_cache # HuggingFace 模型缓存目录（项目相对路径）

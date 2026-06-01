@@ -32,7 +32,6 @@
   - **`database/repository.py`**: 数据访问层（`get_user_record(user_id, month)`、`batch_insert_records()` 等 CRUD）
   - **`database/init_db.py`**: 建表 + 从 `record.csv` 一次性导入种子数据的脚本
 - **`agent/tools/agent_tools.py`**: `fetch_external_data` 改为从数据库查询（接收 `user_id` 和 `month` 参数），去掉 `generate_external_data` 和全局 `external_data` 字典
-- **`app.py`**: 优化 Streamlit 交互流程（去掉多余 `st.rerun()`）
 
 ### Step 4 — 代码质量清理
 

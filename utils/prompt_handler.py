@@ -1,5 +1,6 @@
 import sys
 import os
+from functools import lru_cache
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from path_tool import get_abs_path
@@ -7,9 +8,10 @@ from config_handler import prompts_conf
 from logger_handler import logger
 
 
+@lru_cache(maxsize=None)
 def load_system_prompt() -> str:
     """
-    加载系统提示
+    加载系统提示（带缓存，只从磁盘读取一次）
     :return: 系统提示
     """
     try:
@@ -24,9 +26,10 @@ def load_system_prompt() -> str:
         logger.error(f"[系统提示加载]解析系统提示词错误: {str(e)}")
         raise e
 
+@lru_cache(maxsize=None)
 def load_rag_prompt() -> str:
     """
-    加载 RAG 提示
+    加载 RAG 提示（带缓存，只从磁盘读取一次）
     :return: RAG 提示
     """
     try:
@@ -41,9 +44,10 @@ def load_rag_prompt() -> str:
         logger.error(f"[RAG 提示加载]解析RAG 提示提示词错误: {str(e)}")
         raise e
 
+@lru_cache(maxsize=None)
 def load_report_prompt() -> str:
     """
-    加载报告提示
+    加载报告提示（带缓存，只从磁盘读取一次）
     :return: 报告提示
     """
     try:

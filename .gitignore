@@ -16,6 +16,17 @@ logs/
 .env
 .claude/
 
+# Evaluation outputs (generated, not source)
+eval_results.csv
+eval_summary.txt
+
+# Model cache (downloaded models, large binaries)
+models/
+
+# Runtime state
+md5.text
+
+
 # Virtual environment
 .venv/
 venv/

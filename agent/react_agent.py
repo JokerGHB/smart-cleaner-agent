@@ -16,6 +16,9 @@ ReactAgent 类 - 基于 LangChain 的智能体实现
 import sys
 import os
 
+# 强制 huggingface_hub/transformers 只使用本地缓存，不发起任何网络请求
+os.environ["HF_HUB_OFFLINE"] = "1"
+
 # 添加项目根目录到 Python 路径，解决模块导入问题
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -75,26 +78,26 @@ class ReactAgent:
             ],
         )
 
-    def execute_stream(self, query: str):
+    def execute_stream(self, query: str, chat_history: list | None = None):
         """
         执行流式查询
-        
+
         参数：
         - query: 用户输入的查询内容
-        
+        - chat_history: 可选的对话历史列表，元素为 {"role": str, "content": str}
+
         返回：
         - 生成器，逐块返回响应内容
-        
+
         说明：
         - 使用 stream 模式进行流式响应
         - context 参数用于传递运行时上下文信息
         - context["report"] 用于标记是否为报告生成模式
         """
-        input_dict = {
-            "messages": [
-                {"role": "user", "content": query}
-            ]
-        }
+        messages = list(chat_history) if chat_history else []
+        messages.append({"role": "user", "content": query})
+
+        input_dict = {"messages": messages}
 
         # 第三个参数 context 就是上下文 runtime 中的信息，用于提示词切换的标记
         # 初始状态下 report 为 False，表示问答模式
@@ -106,11 +109,7 @@ class ReactAgent:
             # 获取最新的消息
             latest_message = chunk["messages"][-1]
             if latest_message.content:
-                # 去除首尾空白并添加换行符
-                chunk = latest_message.content.strip() + "\n"
-                for char in chunk:
-                    time.sleep(0.01)
-                    yield char
+                yield latest_message.content.strip() + "\n"
 
 
 if __name__ == "__main__":

@@ -41,11 +41,11 @@ def listdir_with_allowed(path: str, allowed_types: tuple[str]) -> list[str]:
     files = []
     if not os.path.isdir(path):
         logger.error(f"[文件列表]路径不是目录: {path}")
-        return allowed_types
+        return []
     for f in os.listdir(path):
         if f.endswith(tuple(allowed_types)):
             files.append(os.path.join(path, f))
-    return tuple(files)    
+    return files    
 
 def pdf_loader(file_path: str, password: str=None) -> str:
     """
